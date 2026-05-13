@@ -1,0 +1,26 @@
+{
+  "name": "saucedemo-playwright-cucumber",
+  "version": "1.0.0",
+  "description": "Playwright + Cucumber BDD test suite for SauceDemo - UI & API",
+  "scripts": {
+    "test:ui": "cucumber-js --require-module ts-node/register --require src/**/*.ts --require features/**/*.ts",
+    "test:api": "playwright test tests/api/",
+    "test:all": "npm run test:ui && npm run test:api",
+    "test:sauce": "npm run build && cross-env SAUCE_LABS=true cucumber-js --config cucumber.config.cjs",
+    "report": "npx allure generate allure-results --clean && npx allure open"
+  },
+  "dependencies": {
+    "@cucumber/cucumber": "^10.3.1",
+    "@playwright/test": "^1.43.0",
+    "playwright": "^1.43.0",
+    "dotenv": "^16.4.5",
+    "allure-cucumberjs": "^3.0.3",
+    "allure-playwright": "^3.0.3",
+    "cross-env": "^7.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20.12.0",
+    "typescript": "^5.4.0",
+    "ts-node": "^10.9.2"
+  }
+}
